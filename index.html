@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>HMSI UNPAM Kampus Kota Serang | Himpunan Mahasiswa Sistem Informasi</title>
+    
+    <!-- Google Fonts & Font Awesome -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f0f4f8;
+            color: #1a2c3e;
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        .top-bar {
+            background: #0d2b44;
+            color: #e0f0ff;
+            padding: 8px 12px;
+            font-size: 0.75rem;
+            text-align: center;
+        }
+
+        header {
+            background: white;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .container-nav {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.8rem 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-area img {
+            width: 40px;
+            height: 40px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        .logo-area h1 {
+            font-size: 1.15rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #0d2b44, #1a6d8f);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin: 0;
+        }
+
+        .logo-area p {
+            font-size: 0.65rem;
+            color: #5a6e85;
+            margin: 0;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 600;
+            color: #1e3a5f;
+            transition: 0.2s;
+            font-size: 0.9rem;
+        }
+
+        .nav-links a:hover {
+            color: #1a6d8f;
+            border-bottom: 2px solid #1a6d8f;
+            padding-bottom: 4px;
+        }
+
+        .main-container {
+            max-width: 1400px;
+            margin: 1.2rem auto;
+            padding: 0 1rem;
+        }
+
+        .logo-bar {
+            background: white;
+            border-radius: 20px;
+            padding: 0.8rem 1rem;
+            margin-bottom: 1.2rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 1.2rem;
+            flex-wrap: wrap;
+            border: 1px solid #e2edf5;
+        }
+
+        .logo-placeholder {
+            width: 40px;
+            height: 40px;
+            background: #f0f4fa;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .logo-placeholder img {
+            width: 30px;
+            height: 30px;
+            object-fit: contain;
+        }
+
+        .hero {
+            background: white;
+            border-radius: 24px;
+            padding: 1.5rem 1rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.03);
+            text-align: center;
+            border: 1px solid #e2eaf1;
+        }
+
+        .hero h1 {
+            font-size: 1.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #0d2b44, #1a6d8f);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 0.3rem;
+            line-height: 1.2;
+        }
+
+        .hero-subtitle {
+            font-size: 0.95rem;
+            color: #2c4a6e;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .hero-banner-wrapper {
+            margin: 1rem auto;
+            max-width: 800px;
+            width: 100%;
+        }
+
+        .hero-banner-wrapper img {
+            width: 100%;
+            height: auto;
+            aspect-ratio: 16 / 9;
+            object-fit: cover;
+            display: block;
+            border-radius: 16px;
+        }
+
+        .hero-description {
+            font-size: 0.82rem;
+            line-height: 1.5;
+            color: #2c4a6e;
+            text-align: center;
+            max-width: 800px;
+            margin: 0.8rem auto 0 auto;
+        }
+
+        .section-card {
+            background: white;
+            border-radius: 20px;
+            padding: 1.2rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+            border: 1px solid #eef2f8;
+        }
+
+        .section-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #0d2b44;
+            border-left: 4px solid #1a6d8f;
+            padding-left: 0.7rem;
+            margin-bottom: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .structure-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.2rem;
+        }
+
+        .member-card {
+            background: #ffffff;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.04);
+            border: 1px solid #eef2f8;
+            cursor: pointer;
+        }
+
+        .card-header {
+            background: #fafcff;
+            padding: 1rem 0.6rem 0.6rem;
+            text-align: center;
+        }
+
+        .avatar {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(145deg, #d4e0ec, #c2d0e0);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 0.6rem auto;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #1a6d8f;
+            border: 3px solid white;
+            overflow: hidden;
+        }
+
+        .member-name {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: #0f172a;
+        }
+
+        .member-jabatan {
+            font-size: 0.68rem;
+            background: #e0e7ff;
+            display: inline-block;
+            padding: 0.15rem 0.5rem;
+            border-radius: 15px;
+            font-weight: 600;
+            color: #1e3a5f;
+            margin: 0.2rem 0;
+        }
+
+        .member-divisi {
+            font-size: 0.65rem;
+            color: #5a6e85;
+            font-weight: 500;
+        }
+
+        .card-body {
+            padding: 0.6rem 0.8rem 0.8rem;
+            background: white;
+        }
+
+        .info-row {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            font-size: 0.72rem;
+            color: #1e293b;
+            margin-top: 4px;
+        }
+
+        .info-row i {
+            width: 16px;
+            color: #1a6d8f;
+            font-size: 0.75rem;
+            text-align: center;
+        }
+
+        .quote {
+            font-size: 0.7rem;
+            color: #1e293b;
+            font-style: italic;
+            background: #f1f5f9;
+            padding: 0.4rem;
+            border-radius: 8px;
+            margin-top: 0.6rem;
+            text-align: center;
+            border-left: 3px solid #0d2b44;
+        }
+
+        .artikel-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+
+        .artikel-card {
+            background: #fafcff;
+            border-radius: 12px;
+            padding: 0.8rem 1rem;
+            border-left: 3px solid #1a6d8f;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.02);
+            display: flex;
+            flex-direction: column;
+            gap: 0.3rem;
+            transition: 0.2s;
+        }
+
+        .artikel-card:hover {
+            background: white;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+
+        .artikel-card h3 {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: #0d2b44;
+            line-height: 1.3;
+        }
+
+        .artikel-meta {
+            font-size: 0.68rem;
+            color: #6c86a3;
+        }
+
+            .artikel-ringkasan {
+            font-size: 0.78rem;
+            line-height: 1.4;
+            color: #334155;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            line-clamp: 2; /* <-- Tambahkan baris ini */
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .btn-kompasiana {
+            background: #0d2b44;
+            color: white;
+            border: none;
+            padding: 0.35rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            align-self: flex-start;
+            margin-top: 0.2rem;
+            transition: background 0.2s;
+        }
+
+        .btn-kompasiana:hover {
+            background: #1a6d8f;
+        }
+
+        .kontak-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+            text-align: center;
+            margin-bottom: 1.2rem;
+        }
+
+        .kontak-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .kontak-item i {
+            font-size: 1.3rem;
+            color: #1a6d8f;
+            margin-bottom: 0.3rem;
+        }
+
+        .kontak-item h3 {
+            font-size: 0.82rem;
+            color: #0d2b44;
+            margin-bottom: 0.1rem;
+        }
+
+        .kontak-item p, .kontak-item a {
+            font-size: 0.7rem;
+            color: #5a6e85;
+            text-decoration: none;
+            word-break: break-word;
+            line-height: 1.3;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            padding: 1rem;
+            backdrop-filter: blur(4px);
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 20px;
+            width: 100%;
+            max-width: 380px;
+            max-height: 85vh;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 10px;
+            right: 14px;
+            font-size: 22px;
+            color: #64748b;
+            cursor: pointer;
+            background: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-header {
+            text-align: center;
+            padding: 20px 14px 14px;
+            background: linear-gradient(135deg, #0d2b44, #1a6d8f);
+            color: white;
+            border-radius: 20px 20px 0 0;
+        }
+
+        .modal-avatar {
+            width: 90px;
+            height: 90px;
+            background: white;
+            border-radius: 50%;
+            margin: 0 auto 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            border: 3px solid white;
+        }
+
+        .modal-avatar img { width: 100%; height: 100%; object-fit: cover; }
+        .modal-body { padding: 14px; }
+
+        .carousel-mobile-container {
+            position: relative;
+            width: 100%;
+            overflow: hidden;
+            padding: 5px 0;
+        }
+
+        .carousel-track {
+            display: flex;
+            transition: transform 0.3s ease-out;
+        }
+
+        .carousel-card {
+            flex: 0 0 90%;
+            margin: 0 5%;
+            background: white;
+            border-radius: 16px;
+            padding: 14px 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+            border: 1px solid #eef2f8;
+        }
+
+        .carousel-nav-arrows {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 10px;
+        }
+
+        .carousel-nav-btn {
+            background: #0d2b44;
+            color: white;
+            border: none;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .carousel-dots {
+            display: flex;
+            justify-content: center;
+            gap: 5px;
+            margin-top: 8px;
+        }
+
+        .carousel-dot {
+            width: 6px;
+            height: 6px;
+            background: #cbd5e1;
+            border-radius: 50%;
+        }
+
+        .carousel-dot.active {
+            width: 16px;
+            background: #1a6d8f;
+            border-radius: 8px;
+        }
+
+        footer {
+            background: #0d2b44;
+            color: #bfd7f5;
+            text-align: center;
+            padding: 1rem;
+            font-size: 0.72rem;
+        }
+
+        @media (min-width: 769px) {
+            .carousel-mobile-container { display: none; }
+        }
+
+        @media (max-width: 1024px) {
+            .structure-grid { grid-template-columns: repeat(3, 1fr); }
+        }
+
+        @media (max-width: 768px) {
+            .structure-grid { display: none; }
+            .carousel-mobile-container { display: block; }
+            .container-nav { flex-direction: column; gap: 0.6rem; text-align: center; }
+            .nav-links { gap: 0.8rem; }
+            .hero h1 { font-size: 1.15rem; }
+            .hero-subtitle { font-size: 0.72rem; }
+            .hero-description { font-size: 0.78rem; text-align: center; }
+            .logo-bar { gap: 0.6rem; padding: 0.6rem; }
+            .logo-placeholder { width: 34px; height: 34px; }
+            .logo-placeholder img { width: 24px; height: 24px; }
+            .kontak-grid { grid-template-columns: repeat(2, 1fr); gap: 0.8rem 0.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="top-bar">
+    <i class="fas fa-graduation-cap"></i> Himpunan Mahasiswa Sistem Informasi - Universitas Pamulang Kampus Kota Serang
+</div>
+
+<header>
+    <div class="container-nav">
+        <div class="logo-area">
+            <img src="images/logo/HMSI.png" alt="Logo HMSI" loading="lazy">
+            <div>
+                <h1>HMSI UNPAM SERANG</h1>
+                <p>Sistem Informasi · Kampus Kota Serang</p>
+            </div>
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="#struktur">Struktur</a></li>
+            <li><a href="#artikel">Artikel</a></li>
+            <li><a href="#kontak">Kontak</a></li> 
+        </ul>
+    </div>
+</header>
+
+<div class="main-container">
+    <div class="logo-bar">
+        <div class="logo-placeholder"><img src="images/logo/SASMITA.png" alt="Yayasan" loading="lazy"></div>
+        <div class="logo-placeholder"><img src="images/logo/UNPAM.png" alt="UNPAM" loading="lazy"></div>
+        <div class="logo-placeholder"><img src="images/logo/SI.png" alt="Prodi SI" loading="lazy"></div>
+        <div class="logo-placeholder"><img src="images/logo/HMSI.png" alt="HMSI" loading="lazy"></div>
+        <div class="logo-placeholder"><img src="images/logo/AK.png" alt="Kabinet" loading="lazy"></div>
+    </div>
+
+    <section id="beranda">
+        <div class="hero">
+            <h1>HIMPUNAN MAHASISWA SISTEM INFORMASI</h1>
+            <div class="hero-subtitle">Universitas Pamulang Kampus Kota Serang</div>
+            
+            <div class="hero-banner-wrapper">
+                <img src="images/KABINET.webp" alt="Foto HMSI UNPAM Serang" loading="lazy" decoding="async">
+            </div>
+
+            <div class="hero-description">
+                <p>
+                    <strong>HMSI UNPAM Serang</strong> adalah wadah bagi seluruh mahasiswa Program Studi Sistem Informasi Universitas Pamulang Kampus Kota Serang untuk mengembangkan potensi akademik, kepemimpinan, serta <em>soft skill</em> berbasis teknologi informasi. HMSI di bawah naungan Kabinet Aksara Karsa berkomitmen menghadirkan kepengurusan yang kreatif, inovatif, dan berdampak bagi civitas akademika.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section id="struktur">
+        <div class="section-card">
+            <div class="section-title">
+                <i class="fas fa-sitemap"></i>
+                <span>Struktur Organisasi HMSI UNPAM Serang</span>
+            </div>
+            
+            <div class="structure-grid" id="strukturGrid"></div>
+
+            <div class="carousel-mobile-container">
+                <div class="carousel-track" id="carouselTrack"></div>
+                <div class="carousel-nav-arrows">
+                    <button class="carousel-nav-btn" id="prevBtn"><i class="fas fa-chevron-left"></i> Prev</button>
+                    <button class="carousel-nav-btn" id="nextBtn">Next <i class="fas fa-chevron-right"></i></button>
+                </div>
+                <div class="carousel-dots" id="carouselDots"></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="artikel">
+        <div class="section-card">
+            <div class="section-title">
+                <i class="fas fa-newspaper"></i>
+                <span>Publikasi & Artikel Proker</span>
+            </div>
+            <div class="artikel-list" id="artikelList"></div>
+        </div>
+    </section>
+
+    <section id="kontak">
+        <div class="section-card">
+            <div class="section-title">
+                <i class="fas fa-address-card"></i>
+                <span>Kontak & Alamat</span>
+            </div>
+            
+            <div class="kontak-grid">
+                <div class="kontak-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <h3>Sekretariat</h3>
+                    <p>Gedung C Lantai 3, UNPAM Serang<br>Jl. Raya Serang - Cilegon</p>
+                </div>
+
+                <div class="kontak-item">
+                    <a href="https://wa.me/628138255352?text=Halo%20HMSI%20UNPAM%20Serang" target="_blank" rel="noopener noreferrer" style="text-decoration: none; color: inherit; display: flex; flex-direction: column; align-items: center;">
+                        <i class="fab fa-whatsapp"></i>
+                        <h3>WhatsApp</h3>
+                        <p>+62 813-8255-352</p>
+                    </a>
+                </div>
+
+                <div class="kontak-item">
+                    <i class="fas fa-envelope"></i>
+                    <h3>Email Resmi</h3>
+                    <p>hmsiunpamserang@gmail.com</p>
+                </div>
+
+                <div class="kontak-item">
+                    <i class="fab fa-instagram"></i>
+                    <h3>Media Sosial</h3>
+                    <p>@hmsi.unpamserang</p>
+                </div>
+            </div>
+
+            <div style="width: 100%; border-radius: 12px; overflow: hidden; margin-top: 0.5rem;">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3967.0609295939607!2d106.2031829749895!3d-6.122502193864201!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e41f5b4910f87d3%3A0x3b1a0298b8d262e7!2sPamulang%20University%20Serang!5e0!3m2!1sen!2sid!4v1777091039964!5m2!1sen!2sid" 
+                    width="100%" height="180" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+        </div>
+    </section>
+</div>
+
+<footer>
+    HMSI UNPAM Kampus Kota Serang
+</footer>
+
+<div id="biodataModal" class="modal">
+    <div class="modal-content">
+        <span class="modal-close">&times;</span>
+        <div class="modal-header">
+            <div class="modal-avatar" id="modalAvatar">
+                <span id="modalInisial">AA</span>
+            </div>
+            <h2 id="modalNama" style="font-size: 1.1rem;">Nama Anggota</h2>
+            <div id="modalJabatan" style="font-size: 0.7rem; background: rgba(255,255,255,0.2); padding: 3px 10px; border-radius: 10px; display: inline-block; margin-top: 3px;">Jabatan</div>
+            <div id="modalDivisi" style="font-size: 0.65rem; opacity: 0.9; margin-top: 3px;">Divisi</div>
+        </div>
+        <div class="modal-body">
+            <div class="info-row"><i class="fas fa-calendar-alt"></i> <span id="modalTtl">TTL: —</span></div>
+            <div class="info-row"><i class="fas fa-heart"></i> <span id="modalHobi">Hobi: —</span></div>
+            <div class="info-row"><i class="fab fa-instagram"></i> <span id="modalMedsos">MedSos: —</span></div>
+            <div class="quote" id="modalQuote" style="margin-top: 10px;">Quote</div>
+        </div>
+    </div>
+</div>
+
+<script src="js/dataAnggota.js"></script>
+<script src="js/dataArtikel.js"></script>
+<script>
+    function capitalizeNama(str) {
+        if (!str) return '';
+        return str.split(' ').map(word => word.charAt(0).toUpperCase() + word.slice(1).toLowerCase()).join(' ');
+    }
+
+    function openModal(anggota) {
+        const modal = document.getElementById('biodataModal');
+        const namaFormal = capitalizeNama(anggota.nama);
+        let jabatan = anggota.jabatan === "Kadiv" ? "Kepala Divisi" : anggota.jabatan;
+        
+        document.getElementById('modalNama').innerText = namaFormal;
+        document.getElementById('modalJabatan').innerText = jabatan;
+        document.getElementById('modalDivisi').innerText = anggota.divisi;
+        document.getElementById('modalTtl').innerText = anggota.ttl || "TTL: —";
+        document.getElementById('modalHobi').innerText = anggota.hobi || "Hobi: —";
+        document.getElementById('modalMedsos').innerText = anggota.medsos || "MedSos: —";
+        document.getElementById('modalQuote').innerText = anggota.quote;
+        
+        const modalAvatar = document.getElementById('modalAvatar');
+        if (anggota.foto && anggota.foto !== "") {
+            modalAvatar.innerHTML = `<img src="${anggota.foto}" alt="${namaFormal}" loading="lazy">`;
+        } else {
+            const inisial = anggota.nama.substring(0, 2).toUpperCase();
+            modalAvatar.innerHTML = `<span style="font-size: 2rem; font-weight: 700; color: #1a6d8f;">${inisial}</span>`;
+        }
+        
+        modal.style.display = 'flex';
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+        document.getElementById('biodataModal').style.display = 'none';
+        document.body.style.overflow = 'auto';
+    }
+
+    function renderStruktur() {
+        const grid = document.getElementById('strukturGrid');
+        if (!grid || typeof dataStruktur === 'undefined') return;
+        grid.innerHTML = '';
+        
+        dataStruktur.forEach((anggota) => {
+            const namaFormal = capitalizeNama(anggota.nama);
+            let jabatan = anggota.jabatan === "Kadiv" ? "Kepala Divisi" : anggota.jabatan;
+            
+            let avatarContent = (anggota.foto && anggota.foto !== "") 
+                ? `<img src="${anggota.foto}" alt="${namaFormal}" style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%;" loading="lazy">` 
+                : `<span style="font-size: 1.8rem; font-weight: 700; color: #1a6d8f;">${anggota.nama.substring(0,2).toUpperCase()}</span>`;
+            
+            const card = document.createElement('div');
+            card.className = 'member-card';
+            card.innerHTML = `
+                <div class="card-header">
+                    <div class="avatar">${avatarContent}</div>
+                    <div class="member-name">${namaFormal}</div>
+                    <div class="member-jabatan">${jabatan}</div>
+                    <div class="member-divisi">${anggota.divisi}</div>
+                </div>
+                <div class="card-body">
+                    <div class="info-row"><i class="fas fa-calendar-alt"></i> <span>${anggota.ttl || "TTL: —"}</span></div>
+                    <div class="info-row"><i class="fas fa-heart"></i> <span>${anggota.hobi || "Hobi: —"}</span></div>
+                    <div class="info-row"><i class="fab fa-instagram"></i> <span>${anggota.medsos || "MedSos: —"}</span></div>
+                    <div class="quote"><i class="fas fa-quote-left"></i> ${anggota.quote}</div>
+                </div>
+            `;
+            
+            card.addEventListener('click', () => openModal(anggota));
+            grid.appendChild(card);
+        });
+    }
+
+    let currentIndex = 0;
+    let carouselData = [];
+    
+    function initCarousel() {
+        if (typeof dataStruktur === 'undefined') return;
+        carouselData = dataStruktur.filter(anggota => anggota.jabatan !== "Pembina" && anggota.jabatan !== "Pembimbing");
+        renderCarousel();
+    }
+    
+    function renderCarousel() {
+        const track = document.getElementById('carouselTrack');
+        const dotsContainer = document.getElementById('carouselDots');
+        if (!track) return;
+        
+        track.innerHTML = '';
+        carouselData.forEach((anggota) => {
+            const namaFormal = capitalizeNama(anggota.nama);
+            let jabatan = anggota.jabatan === "Kadiv" ? "Kepala Divisi" : anggota.jabatan;
+            
+            let avatarContent = (anggota.foto && anggota.foto !== "") 
+                ? `<img src="${anggota.foto}" alt="${namaFormal}" style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%;" loading="lazy">` 
+                : `<span style="font-size: 1.8rem; font-weight: 700; color: #1a6d8f;">${anggota.nama.substring(0,2).toUpperCase()}</span>`;
+            
+            const card = document.createElement('div');
+            card.className = 'carousel-card';
+            card.onclick = () => openModal(anggota);
+            
+            card.innerHTML = `
+                <div class="avatar">${avatarContent}</div>
+                <div style="text-align:center;">
+                    <div class="member-name">${namaFormal}</div>
+                    <div class="member-jabatan">${jabatan}</div>
+                    <div class="member-divisi">${anggota.divisi}</div>
+                </div>
+                <div style="margin-top: 8px;">
+                    <div class="info-row"><i class="fas fa-calendar-alt"></i> <span>${anggota.ttl || "TTL: —"}</span></div>
+                    <div class="info-row"><i class="fas fa-heart"></i> <span>${anggota.hobi || "Hobi: —"}</span></div>
+                    <div class="info-row"><i class="fab fa-instagram"></i> <span>${anggota.medsos || "MedSos: —"}</span></div>
+                    <div class="quote"><i class="fas fa-quote-left"></i> ${anggota.quote}</div>
+                </div>
+            `;
+            track.appendChild(card);
+        });
+        
+        dotsContainer.innerHTML = '';
+        carouselData.forEach((_, idx) => {
+            const dot = document.createElement('div');
+            dot.className = 'carousel-dot' + (idx === currentIndex ? ' active' : '');
+            dotsContainer.appendChild(dot);
+        });
+        updateCarouselPosition();
+    }
+    
+    function updateCarouselPosition() {
+        const track = document.getElementById('carouselTrack');
+        if (!track || track.children.length === 0) return;
+        track.style.transform = `translateX(-${currentIndex * 100}%)`;
+        
+        const dots = document.querySelectorAll('.carousel-dot');
+        dots.forEach((dot, idx) => dot.classList.toggle('active', idx === currentIndex));
+    }
+
+    document.getElementById('prevBtn')?.addEventListener('click', () => {
+        if (currentIndex > 0) { currentIndex--; updateCarouselPosition(); }
+    });
+
+    document.getElementById('nextBtn')?.addEventListener('click', () => {
+        if (currentIndex < carouselData.length - 1) { currentIndex++; updateCarouselPosition(); }
+    });
+
+    function renderArtikel() {
+        const container = document.getElementById('artikelList');
+        if (!container || typeof artikelData === 'undefined') return;
+        container.innerHTML = '';
+        artikelData.forEach(art => {
+            const ringkasan = art.ringkasan.length > 120 ? art.ringkasan.substring(0, 120) + '...' : art.ringkasan;
+            const div = document.createElement('div');
+            div.className = 'artikel-card';
+            div.innerHTML = `
+                <h3>📌 ${art.judul}</h3>
+                <div class="artikel-meta"><i class="fas fa-user-pen"></i> ${art.penulis} &nbsp;|&nbsp; <i class="far fa-calendar"></i> ${art.tanggal}</div>
+                <div class="artikel-ringkasan">${ringkasan}</div>
+                <a href="${art.linkKompasiana}" target="_blank" rel="noopener noreferrer" class="btn-kompasiana">
+                    <i class="fas fa-external-link-alt"></i> Baca Selengkapnya
+                </a>
+            `;
+            container.appendChild(div);
+        });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        renderStruktur();
+        renderArtikel();
+        initCarousel();
+        
+        document.querySelector('.modal-close')?.addEventListener('click', closeModal);
+        window.addEventListener('click', (e) => { if (e.target === document.getElementById('biodataModal')) closeModal(); });
+    });
+</script>
+</body>
+</html>
